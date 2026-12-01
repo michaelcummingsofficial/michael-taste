@@ -74,6 +74,13 @@ His words in the conversation win, then the repo's conventions and design system
 - Delete leftovers after switching approaches, plus unused fields and dead config. No redirects for moved routes before launch.
 - Cheapest model that does the job. Small tests before big runs. Flag monthly fees and paid add-ons first.
 
+## Data fetching
+
+- Know what a call costs before you add it. Read the helper, not just its name: a `getAccount()` that also counts credits is three reads, not one.
+- Fetch only what the screen shows. Use data already in hand first: the session, parent props, the query cache.
+- Never block a page on data a section doesn't need. Run independent reads in parallel, and put slow sections behind Suspense.
+- Don't chain reads that could run together, and don't query once per row of a list. Use a join, a nested select, or one batched query.
+
 ## Scope
 
 - Fix the issue at hand; unrelated findings become their own issue, closely related work folds in. Stay in the project and file he pointed at.
